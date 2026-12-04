@@ -20,3 +20,10 @@ dependencies = [
 
 [tool.setuptools]
 packages = ["lcb_runner"]
+
+[tool.uv]
+# Security overrides (Dependabot): mistralai==0.4.2 caps orjson<3.11 and
+# datasets 3.5.0 caps fsspec<=2024.12.0; both work with the patched versions.
+# datasets stays on 3.x because 4.x drops the loading script that
+# livecodebench/code_generation_lite needs (trust_remote_code=True).
+override-dependencies = ["orjson>=3.11.6", "fsspec[http]>=2026.6.0"]
